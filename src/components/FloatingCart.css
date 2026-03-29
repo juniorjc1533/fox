@@ -1,0 +1,39 @@
+.floating-cart {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 900;
+  background: var(--yellow);
+  color: var(--bg);
+  border: none;
+  border-radius: 50px;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 6px 28px rgba(252,229,50,0.45);
+  animation: pulse-glow 2.5s infinite, fadeInUp 0.3s ease;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+.floating-cart:hover { transform: scale(1.06) translateY(-3px); }
+.fc-icon { font-size: 1.3rem; }
+.fc-info { display: flex; flex-direction: column; text-align: left; }
+.fc-count { font-size: 0.7rem; font-weight: 700; opacity: 0.8; }
+.fc-total { font-size: 1rem; font-weight: 900; }
+.fc-badge {
+  background: var(--purple);
+  color: var(--white);
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: -6px; right: -6px;
+}
+@media (max-width: 480px) {
+  .floating-cart { bottom: 20px; right: 16px; padding: 12px 18px; }
+}

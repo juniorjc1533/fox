@@ -1,0 +1,176 @@
+.combos-page { padding: 100px 0 80px; }
+
+.combos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.combo-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: relative;
+  transition: all 0.3s;
+  animation: fadeInUp 0.4s ease both;
+}
+.combo-card:hover {
+  border-color: var(--purple);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+.combo-badge {
+  position: absolute;
+  top: -12px; right: 20px;
+  background: var(--yellow);
+  color: var(--bg);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.combo-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.combo-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
+.combo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.combo-discount { color: var(--yellow); }
+
+/* BUILDER */
+.combo-builder { animation: fadeInUp 0.3s ease; }
+.builder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.builder-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  color: var(--yellow);
+}
+.builder-body {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 28px;
+  align-items: start;
+}
+.cups-list { display: flex; flex-direction: column; gap: 20px; }
+.cups-list h3 { font-size: 1rem; font-weight: 800; color: var(--white); }
+
+.cup-config {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.cup-config-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.cup-price { color: var(--yellow); font-size: 1.1rem; }
+.cfg-section { margin-bottom: 14px; }
+.cfg-section label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.cfg-section label small { color: var(--yellow); }
+
+.size-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.size-chip {
+  background: var(--bg3);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.size-chip.active { border-color: var(--yellow); background: rgba(252,229,50,0.1); color: var(--yellow); }
+.size-chip small { display: block; color: var(--text-muted); font-weight: 600; font-size: 0.7rem; }
+
+.mini-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.mini-chip {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.mini-chip.active { border-color: var(--purple); background: rgba(91,38,144,0.25); color: var(--white); }
+.mini-chip.off { opacity: 0.35; cursor: not-allowed; }
+
+.salgado-picker { margin-bottom: 12px; }
+.salgado-picker label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.salgado-picker select {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--white);
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+}
+.salgado-picker select:focus { border-color: var(--purple); }
+.salgado-picker select option { background: var(--bg2); }
+
+.combo-summary-card {
+  background: var(--card2);
+  border: 1px solid var(--purple);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: sticky;
+  top: 100px;
+  box-shadow: var(--shadow);
+}
+.combo-summary-card h3 { font-size: 1rem; font-weight: 800; color: var(--yellow); margin-bottom: 4px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.summary-discount { color: #4ade80; font-size: 0.88rem; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .builder-body { grid-template-columns: 1fr; }
+  .combo-summary-card { position: static; }
+}
